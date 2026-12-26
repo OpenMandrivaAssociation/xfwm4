@@ -71,7 +71,6 @@ dialog for advanced tweaks.
 	-Drandr=enabled \
 	-Dxpresent=enabled \
 	-Dcompositor=enabled
-	
 %meson_build
 
 %install

@@ -3,7 +3,7 @@
 
 Summary:	Window manager for Xfce desktop environment
 Name:		xfwm4
-Version: 	4.20.0
+Version: 	4.20.1
 Release:	1
 License:	GPLv2+
 Group:		Graphical desktop/Xfce
@@ -60,18 +60,22 @@ dialog for advanced tweaks.
 %autosetup -p1
 
 %build
-%configure \
-	--enable-compositor \
-	--enable-xsync \
-	--enable-render \
-	--enable-randr \
-	--enable-startup-notification \
- 	--enable-xi2
-
-%make_build
+%meson	\
+	-Dx11=enabled \
+	-Dxi2=enabled \
+	-Dxres=enabled \
+	-Dxsync=enabled \
+	-Depoxy=enabled \
+	-Dstartup-notification=enabled \
+	-Drender=enabled \
+	-Drandr=enabled \
+	-Dxpresent=enabled \
+	-Dcompositor=enabled
+	
+%meson_build
 
 %install
-%make_install
+%meson_install
 
 # locales
 %find_lang %{name} %{name}.lang
